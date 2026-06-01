@@ -1,0 +1,19 @@
+<div class="max-w-4xl mx-auto p-6">
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-2xl font-bold">Danh sách Bookmark</h1>
+    <%= link_to "Thêm mới", new_bookmark_path, class: "bg-blue-500 text-white px-4 py-2 rounded" %>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <% @bookmarks.each do |bookmark| %>
+      <div class="p-4 border rounded shadow-sm bg-white">
+        <h2 class="font-semibold text-lg"><%= bookmark.title %></h2>
+        <p class="text-gray-600"><%= bookmark.url %></p>
+      </div>
+      <div class="mt-4 flex gap-2">
+      <%= link_to "Sửa", edit_bookmark_path(bookmark), class: "text-blue-500 hover:underline" %>
+      <%= link_to "Xóa", bookmark, data: { turbo_method: :delete, turbo_confirm: "Bạn chắc chắn muốn xóa?" }, class: "text-red-500 hover:underline" %>
+    </div>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,18 @@
+<%= form_with(model: bookmark, class: "space-y-6") do |f| %>
+  <div>
+    <%= f.label :title, "Tiêu đề", class: "block text-sm font-semibold text-gray-700" %>
+    <%= f.text_field :title, class: "mt-1 w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500" %>
+  </div>
+
+  <div>
+    <%= f.label :url, "URL", class: "block text-sm font-semibold text-gray-700" %>
+    <%= f.url_field :url, class: "mt-1 w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500" %>
+  </div>
+
+  <div>
+    <%= f.label :category_id, "Danh mục", class: "block text-sm font-semibold text-gray-700" %>
+    <%= f.collection_select :category_id, current_user.categories, :id, :name, { prompt: "Chọn danh mục" }, class: "mt-1 w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500" %>
+  </div>
+
+  <%= f.submit "Cập nhật Bookmark", class: "w-full bg-green-600 text-white font-bold py-3 rounded-lg hover:bg-green-700 transition" %>
+<% end %>

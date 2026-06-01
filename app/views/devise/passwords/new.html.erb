@@ -1,0 +1,16 @@
+<div class="max-w-md mx-auto mt-16 p-8 bg-white shadow-2xl rounded-2xl border border-gray-100 text-center">
+  <h2 class="text-2xl font-bold mb-4">Quên mật khẩu?</h2>
+  <p class="text-gray-500 mb-8">Nhập email để chúng tôi gửi hướng dẫn lấy lại mật khẩu.</p>
+
+  <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post, class: "space-y-6" }) do |f| %>
+    <%= render "devise/shared/error_messages", resource: resource %>
+    
+    <%= f.email_field :email, placeholder: "Nhập email của bạn", class: "w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500" %>
+    
+    <%= f.submit "Gửi hướng dẫn", class: "w-full bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition" %>
+  <% end %>
+
+  <div class="mt-6 text-sm">
+    <%= link_to "Quay lại đăng nhập", new_session_path(resource_name), class: "text-blue-600 hover:underline" %>
+  </div>
+</div>

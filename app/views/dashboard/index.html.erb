@@ -1,0 +1,27 @@
+<div class="max-w-6xl mx-auto p-6">
+  <h1 class="text-3xl font-bold mb-8">Chào mừng bạn quay lại!</h1>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div class="bg-white p-6 rounded-lg shadow border">
+      <h2 class="text-xl font-semibold mb-4 text-blue-600">Danh mục của bạn</h2>
+      <ul class="space-y-2">
+        <% @categories.each do |cat| %>
+          <li class="p-2 bg-gray-50 rounded hover:bg-gray-100"><%= cat.name %></li>
+        <% end %>
+      </ul>
+      <%= link_to "+ Thêm danh mục", new_category_path, class: "mt-4 inline-block text-blue-500 font-medium" %>
+    </div>
+
+    <div class="bg-white p-6 rounded-lg shadow border">
+      <h2 class="text-xl font-semibold mb-4 text-green-600">Bookmark gần đây</h2>
+      <ul class="space-y-2">
+        <% @bookmarks.each do |bm| %>
+          <li class="border-b pb-2">
+            <a href="<%= bm.url %>" target="_blank" class="font-medium hover:text-blue-600"><%= bm.title %></a>
+          </li>
+        <% end %>
+      </ul>
+      <%= link_to "Xem tất cả", bookmarks_path, class: "mt-4 inline-block text-green-500 font-medium" %>
+    </div>
+  </div>
+</div>
